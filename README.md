@@ -1,83 +1,106 @@
-# BAN 6003 Final Project Option 1: Movies and Audience Ratings
+# Movie Rating Prediction for Streaming Content Decisions
 
 **BAN 6003: Data Management and Analytics Integration**  
-**Final Project GitHub Template**
+**Final Semester Project – Movies and Audience Ratings**
 
-This repository contains the project starter notebook, curated data files, environment files, and output folders for the Movies final project option.
+## Project Overview
 
-Detailed project instructions, milestone requirements, due dates, rubric, report guide, and presentation guide are provided in Canvas/LMS.
+This project examines movie characteristics associated with higher user ratings to support streaming content promotion and acquisition decisions.
 
-## Start Here
+### Analytical Question
 
-Open:
+What movie characteristics are associated with higher user ratings, and how can these findings support streaming content teams in making promotion and acquisition decisions?
 
-```bash
-notebooks/movies_project_starter.ipynb
-```
+## Data Sources
 
-The notebook includes starter sections for:
+The project uses five curated datasets provided through the course project repository:
 
-- loading the data
-- basic data profiling
-- Milestone 1
-- Milestone 2
-- Milestone 3
-- final interpretation, ethics, and recommendations
+- `movies_metadata.csv`
+- `ratings.csv`
+- `links.csv`
+- `credits_curated.csv`
+- `keywords_curated.csv`
 
-The starter notebook is not a finished project. Replace placeholders, add your own code, explain your decisions, and build your own final report.
+Individual rating events were aggregated by `movieId` before integration into a movie-level Analytical Base Table (ABT).
 
-## Data
+## Data Management and Integration
 
-The curated CSV files are in:
+- Data profiling, cleaning, and transformation using Pandas.
+- Movie-level integration using validated left joins.
+- SQL-based validation using DuckDB.
+- Final ABT containing 9,082 movies and 33 columns.
+- Complete data dictionary documenting all 33 variables.
+- Classification dataset containing 1,300 eligible movies.
 
-```bash
-data/
-```
+## Modeling and Evaluation
 
-This option uses movie metadata, user ratings, links, credits, and keywords. A common final ABT is one row per movie.
+The binary target identifies movies with an average user rating of at least 3.75 and a minimum of 20 ratings.
 
-Important: `ratings.csv` is rating-event-level, not movie-level. Aggregate ratings by `movieId` before merging ratings into a movie-level ABT.
+Three classification approaches were evaluated using the same stratified 80/20 train/test split.
 
-See `data/README.md` for row meaning, expected keys, and join guidance for each file.
+| Model | Accuracy | ROC-AUC |
+|---|---:|---:|
+| Majority-Class Baseline | 60.77% | 0.5000 |
+| Logistic Regression | 67.31% | 0.6693 |
+| Decision Tree | 70.38% | 0.7092 |
+
+The Decision Tree achieved the strongest overall performance. Release year and primary genre provided the strongest predictive contributions among the selected features.
+
+## Repository Organization
+
+| File or folder | Description |
+|---|---|
+| `notebooks/` | Final project notebook |
+| `data/` | Original curated datasets |
+| `outputs/` | ABT, data dictionary, model metrics, and visualizations |
+| `reports/` | Supporting documentation |
+| `README.md` | Project overview and execution instructions |
+| `requirements.txt` | Python package dependencies |
+| `.devcontainer/` | GitHub Codespaces environment configuration |
 
 ## Working Environment
 
-Recommended path:
+### GitHub Codespaces
 
-1. Create your own repository from this template.
-2. Open the repository in GitHub Codespaces.
-3. Wait for dependencies to install automatically.
-4. Open the starter notebook.
-5. Run cells from top to bottom.
+1. Open this repository in GitHub Codespaces.
+2. Allow the environment setup to complete.
+3. Open `notebooks/movies_project_starter.ipynb`.
+4. Restart the kernel and run all cells from top to bottom.
 
-Local path:
+### Local Environment
+
+From the repository root, install the required packages:
 
 ```bash
-conda activate base
 python -m pip install -r requirements.txt
-code .
 ```
 
-## Expected Repository Organization
+Open the project in VS Code or Jupyter Notebook, select the appropriate Python environment, and run all notebook cells.
 
-Use the existing folders:
+## Final Deliverables
 
-- `notebooks/`: your project notebook
-- `data/`: provided data files
-- `outputs/`: final ABT, data dictionary, model metrics, or exported outputs
-- `reports/`: HTML report or other final report files
+- `notebooks/movies_project_starter.ipynb`
+- `outputs/movies_final_abt.csv`
+- `outputs/movies_data_dictionary.csv`
+- `outputs/movies_model_metrics.csv`
+- Supporting model evaluation files and visualizations.
 
-## Final Submission
+## Limitations and Responsible Use
 
-Submit your GitHub repository link through Canvas.
+The analysis is limited by historical data coverage, rating eligibility, selection bias, missing metadata, and limited model recall.
 
-Your final repository should include:
+Group-level performance was examined across primary movie genres. Small subgroup sample sizes limit the reliability of these comparisons.
 
-- final notebook `.ipynb`
-- HTML report exported from the notebook
-- final ABT, if required
-- data dictionary
-- model metrics or structured analysis outputs
-- presentation or recording, according to Canvas instructions
+The models provide preliminary decision support and should not replace human judgment or be used to automatically exclude movies. Predictive relationships do not establish causation or commercial profitability.
 
-If your repository is private, make sure the instructor has access before submitting the link.
+## Reproducibility
+
+The notebook uses portable repository-relative file paths, documented transformations, reproducible model settings, and validation checks. Final analytical outputs are generated by executing the notebook.
+
+## AI Use Disclosure
+
+AI assistance is documented in the final project notebook.
+
+## Data Source
+
+[Original BAN 6003 Movies Project Template](https://github.com/tianhaiz/ban6003-project-option-1-movies-template)
